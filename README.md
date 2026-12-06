@@ -12,7 +12,8 @@
 berth-registry/
 ├── projects/                 # манифесты: по одному JSON на проект
 │   ├── gitty.project.json
-│   └── lyrix.project.json
+│   ├── lyrix.project.json
+│   └── ripgrep.project.json  # реальный внешний проект: рабочий пример установки
 ├── schema/                   # JSON Schema (draft 2020-12)
 │   ├── manifest.schema.json
 │   └── index.schema.json
@@ -37,6 +38,10 @@ berth-registry/
    и пересобирает `index.json`.
 4. Руками дописываются `summary`, `tags` и, если нужно, `stripPrefix`/`executable` у архивов:
    раскладку архива бот угадать не может.
+
+`ripgrep` добавлен как живой пример: его артефакты настоящие, и `berth install ripgrep`
+действительно скачивает и проверяет файл. Если он не нужен в каталоге — просто удалите
+`projects/ripgrep.project.json` и пересоберите индекс.
 
 Ручной путь тоже работает: положить `projects/<id>.project.json` и прогнать
 `npm run validate`.
