@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "generatedAtMs": 1796599853276,
+  "projects": [
+    {
+      "id": "gitty",
+      "name": "Gitty",
+      "summary": "Лёгкий клиент для git: статус, коммиты и ветки в одной панели, без Electron.",
+      "latest": "2.1.0",
+      "manifestPath": "projects/gitty.project.json",
+      "tags": [
+        "dev",
+        "git"
+      ],
+      "targets": [
+        {
+          "os": "windows",
+          "arch": "x86_64"
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64"
+        }
+      ]
+    },
+    {
+      "id": "lyrix",
+      "name": "Lyrix",
+      "summary": "Текст песен в строке меню macOS: один клик — и текущая песня с текстом под рукой.",
+      "latest": "1.4.0",
+      "manifestPath": "projects/lyrix.project.json",
+      "tags": [
+        "macos",
+        "menubar",
+        "music"
+      ],
+      "targets": [
+        {
+          "os": "macos",
+          "arch": "aarch64"
+        },
+        {
+          "os": "linux",
+          "arch": "x86_64"
+        }
+      ]
+    }
+  ]
+}

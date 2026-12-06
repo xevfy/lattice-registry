@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://registry.berth.example/schema/index.schema.json",
+  "title": "Berth registry index",
+  "description": "Каталог проектов, который читает приложение. Подписывается ed25519 отдельным файлом index.json.sig.",
+  "type": "object",
+  "required": ["schemaVersion", "generatedAtMs", "projects"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "generatedAtMs": { "type": "integer", "minimum": 0 },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "latest", "manifestPath"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,46}[a-z0-9]$" },
+          "name": { "type": "string", "minLength": 1 },
+          "summary": { "type": "string" },
+          "latest": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.-]+)?$" },
+          "manifestPath": { "type": "string", "pattern": "^projects/[a-z0-9-]+\\.project\\.json$" },
+          "tags": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+          "targets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["os", "arch"],
+              "additionalProperties": false,
+              "properties": {
+                "os": { "enum": ["macos", "linux", "windows"] },
+                "arch": { "enum": ["x86_64", "aarch64"] }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

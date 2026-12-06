@@ -1,0 +1,56 @@
+name: sync
+
+# Раз в 6 часов подтягиваем новые релизы GitHub в манифесты, пересобираем и подписываем индекс.
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Нужен PAT: GITHUB_TOKEN не видит релизы соседних репозиториев.
+          token: ${{ secrets.REGISTRY_SYNC_TOKEN }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Sync releases from GitHub
+        env:
+          GITHUB_TOKEN: ${{ secrets.REGISTRY_SYNC_TOKEN }}
+          BERTH_OWNER: ${{ github.repository_owner }}
+        run: node scripts/sync-releases.mjs
+
+      - name: Validate
+        run: node scripts/validate.mjs
+
+      - name: Build index
+        run: node scripts/build-index.mjs
+
+      - name: Sign index
+        env:
+          BERTH_SIGNING_KEY: ${{ secrets.BERTH_SIGNING_KEY }}
+        run: node scripts/sign-index.mjs
+
+      - name: Commit changes
+        run: |
+          git config user.name "berth-bot"
+          git config user.email "berth-bot@users.noreply.github.com"
+          git add projects index.json index.json.sig
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "sync: update registry"
+            git push
+          fi

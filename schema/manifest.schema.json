@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://registry.berth.example/schema/manifest.schema.json",
+  "title": "Berth project manifest",
+  "description": "Один проект в каталоге Berth: метаданные и релизы с артефактами под платформы.",
+  "type": "object",
+  "required": ["schemaVersion", "id", "name", "releases"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,46}[a-z0-9]$",
+      "description": "Стабильный kebab-case идентификатор, попадает в пути на диске."
+    },
+    "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "summary": { "type": "string", "maxLength": 240 },
+    "homepage": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "source": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+      "description": "Репозиторий-источник в виде owner/name."
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+      "uniqueItems": true,
+      "maxItems": 12
+    },
+    "releases": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/release" }
+    }
+  },
+  "$defs": {
+    "target": {
+      "type": "object",
+      "required": ["os", "arch"],
+      "additionalProperties": false,
+      "properties": {
+        "os": { "enum": ["macos", "linux", "windows"] },
+        "arch": { "enum": ["x86_64", "aarch64"] }
+      }
+    },
+    "release": {
+      "type": "object",
+      "required": ["version", "artifacts"],
+      "additionalProperties": false,
+      "properties": {
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.-]+)?$" },
+        "channel": { "enum": ["stable", "beta", "nightly"], "default": "stable" },
+        "publishedAtMs": { "type": "integer", "minimum": 0 },
+        "notesUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "artifacts": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/artifact" }
+        }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "required": ["target", "url", "sha256", "sizeBytes", "install"],
+      "additionalProperties": false,
+      "properties": {
+        "target": { "$ref": "#/$defs/target" },
+        "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "sizeBytes": { "type": "integer", "minimum": 1 },
+        "signature": { "type": "string", "description": "Опциональная base64-подпись артефакта." },
+        "install": { "$ref": "#/$defs/install" }
+      }
+    },
+    "install": {
+      "oneOf": [
+        { "$ref": "#/$defs/portable" },
+        { "$ref": "#/$defs/nativeInstaller" },
+        { "$ref": "#/$defs/packageManager" },
+        { "$ref": "#/$defs/raw" }
+      ]
+    },
+    "portable": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "portable" },
+        "stripPrefix": { "type": "string", "description": "Корневая папка архива, которую нужно срезать." },
+        "executable": { "type": "string", "description": "Путь до бинаря внутри каталога версии." }
+      }
+    },
+    "nativeInstaller": {
+      "type": "object",
+      "required": ["type", "format"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "native-installer" },
+        "format": { "enum": ["msi", "exe", "pkg", "dmg", "deb", "rpm", "appimage"] },
+        "silentArgs": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Аргументы тихого режима; передаются массивом, без shell."
+        }
+      }
+    },
+    "packageManager": {
+      "type": "object",
+      "required": ["type", "manager", "package"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "package-manager" },
+        "manager": { "enum": ["brew", "winget", "scoop", "apt", "dnf", "pacman"] },
+        "package": { "type": "string", "minLength": 1 }
+      }
+    },
+    "raw": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "raw" },
+        "executable": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Скрипты без зависимостей — npm install не нужен.
+      - name: Validate manifests
+        run: node scripts/validate.mjs
+
+      - name: Check index is up to date
+        run: node scripts/build-index.mjs --check
+
+      - name: Verify signature if present
+        if: hashFiles('index.json.sig') != ''
+        env:
+          BERTH_PUBKEY: ${{ vars.BERTH_PUBKEY }}
+        run: |
+          if [ -z "$BERTH_PUBKEY" ]; then
+            echo "BERTH_PUBKEY variable is not set — skipping"
+            exit 0
+          fi
+          node scripts/sign-index.mjs --verify
