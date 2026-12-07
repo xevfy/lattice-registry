@@ -34,7 +34,7 @@ jobs:
           mkdir -p _site/projects
           cp index.json _site/
           [ -f index.json.sig ] && cp index.json.sig _site/ || true
-          cp projects/*.project.json _site/projects/
+          find projects -maxdepth 1 -name '*.project.json' -exec cp {} _site/projects/ \;
           printf '{"schemaVersion":1,"name":"lattice-registry"}\n' > _site/manifest.json
 
       - uses: actions/configure-pages@v5
