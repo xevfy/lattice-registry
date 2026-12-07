@@ -35,7 +35,7 @@ jobs:
           cp index.json _site/
           [ -f index.json.sig ] && cp index.json.sig _site/ || true
           cp projects/*.project.json _site/projects/
-          printf '{"schemaVersion":1,"name":"berth-registry"}\n' > _site/manifest.json
+          printf '{"schemaVersion":1,"name":"lattice-registry"}\n' > _site/manifest.json
 
       - uses: actions/configure-pages@v5
 

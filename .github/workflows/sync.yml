@@ -29,7 +29,7 @@ jobs:
       - name: Sync releases from GitHub
         env:
           GITHUB_TOKEN: ${{ secrets.REGISTRY_SYNC_TOKEN }}
-          BERTH_OWNER: ${{ github.repository_owner }}
+          LATTICE_OWNER: ${{ github.repository_owner }}
         run: node scripts/sync-releases.mjs
 
       - name: Validate
@@ -40,18 +40,18 @@ jobs:
 
       - name: Sign artifacts
         env:
-          BERTH_SIGNING_KEY: ${{ secrets.BERTH_SIGNING_KEY }}
+          LATTICE_SIGNING_KEY: ${{ secrets.LATTICE_SIGNING_KEY }}
         run: node scripts/sign-artifacts.mjs
 
       - name: Sign index
         env:
-          BERTH_SIGNING_KEY: ${{ secrets.BERTH_SIGNING_KEY }}
+          LATTICE_SIGNING_KEY: ${{ secrets.LATTICE_SIGNING_KEY }}
         run: node scripts/sign-index.mjs
 
       - name: Commit changes
         run: |
-          git config user.name "berth-bot"
-          git config user.email "berth-bot@users.noreply.github.com"
+          git config user.name "lattice-bot"
+          git config user.email "lattice-bot@users.noreply.github.com"
           git add projects index.json index.json.sig
           if git diff --cached --quiet; then
             echo "no changes"

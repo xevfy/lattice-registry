@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Синхронизация релизов GitHub в манифесты projects/*.project.json.
 //
-//   GITHUB_TOKEN=... node scripts/sync-releases.mjs            # все репы с topic berth
+//   GITHUB_TOKEN=... node scripts/sync-releases.mjs            # все репы с topic lattice
 //   GITHUB_TOKEN=... node scripts/sync-releases.mjs --repo xevfy/lyrix
 //   ... --dry-run                                              # ничего не писать
 //
@@ -13,8 +13,8 @@ import path from "node:path";
 import { PROJECTS_DIR, ROOT, compareSemver, readManifests } from "./lib.mjs";
 
 const TOKEN = process.env.GITHUB_TOKEN;
-const TOPIC = process.env.BERTH_TOPIC ?? "berth";
-const OWNER = process.env.BERTH_OWNER ?? process.env.GITHUB_REPOSITORY_OWNER ?? "xevfy";
+const TOPIC = process.env.LATTICE_TOPIC ?? "lattice";
+const OWNER = process.env.LATTICE_OWNER ?? process.env.GITHUB_REPOSITORY_OWNER ?? "xevfy";
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
@@ -30,7 +30,7 @@ async function api(url) {
     headers: {
       accept: "application/vnd.github+json",
       authorization: `Bearer ${TOKEN}`,
-      "user-agent": "berth-registry-sync",
+      "user-agent": "lattice-registry-sync",
       "x-github-api-version": "2022-11-28",
     },
   });

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://registry.berth.example/schema/index.schema.json",
-  "title": "Berth registry index",
+  "$id": "https://xevfy.github.io/lattice-registry/schema/index.schema.json",
+  "title": "Lattice registry index",
   "description": "Каталог проектов, который читает приложение. Подписывается ed25519 отдельным файлом index.json.sig.",
   "type": "object",
   "required": ["schemaVersion", "generatedAtMs", "projects"],

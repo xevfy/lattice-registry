@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Подпись индекса ed25519 (raw base64 от байтов index.json).
 //
-//   BERTH_SIGNING_KEY=<pem|base64 pkcs8> node scripts/sign-index.mjs
-//   BERTH_PUBKEY=<base64 raw32> node scripts/sign-index.mjs --verify
+//   LATTICE_SIGNING_KEY=<pem|base64 pkcs8> node scripts/sign-index.mjs
+//   LATTICE_PUBKEY=<base64 raw32> node scripts/sign-index.mjs --verify
 //
 // Ключ никогда не попадает в репозиторий: локально он лежит в .keys/ (gitignored),
 // в CI — в GitHub Secrets.
@@ -31,9 +31,9 @@ const verifyMode = process.argv.includes("--verify");
 const body = await readFile(INDEX_PATH);
 
 if (verifyMode) {
-  const pubkey = process.env.BERTH_PUBKEY;
+  const pubkey = process.env.LATTICE_PUBKEY;
   if (!pubkey) {
-    console.error("✗ BERTH_PUBKEY is not set (base64, 32 raw bytes)");
+    console.error("✗ LATTICE_PUBKEY is not set (base64, 32 raw bytes)");
     process.exit(1);
   }
 
@@ -49,11 +49,11 @@ if (verifyMode) {
   process.exit(0);
 }
 
-const key = process.env.BERTH_SIGNING_KEY;
+const key = process.env.LATTICE_SIGNING_KEY;
 if (!key) {
-  console.error("✗ BERTH_SIGNING_KEY is not set");
-  console.error("  локально: BERTH_SIGNING_KEY=\"$(cat .keys/berth-signing.key)\" npm run sign");
-  console.error("  в CI:     secrets.BERTH_SIGNING_KEY");
+  console.error("✗ LATTICE_SIGNING_KEY is not set");
+  console.error("  локально: LATTICE_SIGNING_KEY=\"$(cat .keys/lattice-signing.key)\" npm run sign");
+  console.error("  в CI:     secrets.LATTICE_SIGNING_KEY");
   process.exit(1);
 }
 

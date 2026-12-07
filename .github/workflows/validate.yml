@@ -29,20 +29,20 @@ jobs:
       - name: Verify signature if present
         if: hashFiles('index.json.sig') != ''
         env:
-          BERTH_PUBKEY: ${{ vars.BERTH_PUBKEY }}
+          LATTICE_PUBKEY: ${{ vars.LATTICE_PUBKEY }}
         run: |
-          if [ -z "$BERTH_PUBKEY" ]; then
-            echo "BERTH_PUBKEY variable is not set — skipping"
+          if [ -z "$LATTICE_PUBKEY" ]; then
+            echo "LATTICE_PUBKEY variable is not set — skipping"
             exit 0
           fi
           node scripts/sign-index.mjs --verify
 
       - name: Verify artifact signatures if present
         env:
-          BERTH_PUBKEY: ${{ vars.BERTH_PUBKEY }}
+          LATTICE_PUBKEY: ${{ vars.LATTICE_PUBKEY }}
         run: |
-          if [ -z "$BERTH_PUBKEY" ]; then
-            echo "BERTH_PUBKEY variable is not set — skipping"
+          if [ -z "$LATTICE_PUBKEY" ]; then
+            echo "LATTICE_PUBKEY variable is not set — skipping"
             exit 0
           fi
           node scripts/sign-artifacts.mjs --verify

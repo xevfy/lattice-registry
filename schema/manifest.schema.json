@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://registry.berth.example/schema/manifest.schema.json",
-  "title": "Berth project manifest",
-  "description": "Один проект в каталоге Berth: метаданные и релизы с артефактами под платформы.",
+  "$id": "https://xevfy.github.io/lattice-registry/schema/manifest.schema.json",
+  "title": "Lattice project manifest",
+  "description": "Один проект в каталоге Lattice: метаданные и релизы с артефактами под платформы.",
   "type": "object",
   "required": ["schemaVersion", "id", "name", "releases"],
   "additionalProperties": false,

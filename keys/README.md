@@ -1,7 +1,7 @@
 # Ключи подписи реестра
 
 Индекс `index.json` подписывается **ed25519**. Публичная часть компилируется в приложение
-(`BERTH_PUBKEY`), приватная живёт только локально и в GitHub Secrets.
+(`LATTICE_PUBKEY`), приватная живёт только локально и в GitHub Secrets.
 
 ## Сгенерировать пару
 
@@ -11,8 +11,8 @@ npm run keygen
 
 Появится:
 
-- `.keys/berth-signing.key` — приватный ключ, PKCS8 PEM, права `0600`, каталог в `.gitignore`;
-- `.keys/berth-signing.pub` — base64 от 32 сырых байт, это и есть публичный ключ.
+- `.keys/lattice-signing.key` — приватный ключ, PKCS8 PEM, права `0600`, каталог в `.gitignore`;
+- `.keys/lattice-signing.pub` — base64 от 32 сырых байт, это и есть публичный ключ.
 
 Приватный ключ нельзя коммитить, пересылать в чат и хранить в CI как файл.
 
@@ -20,21 +20,21 @@ npm run keygen
 
 | Где                | Что                       | Как                                                     |
 | ------------------ | ------------------------- | ------------------------------------------------------- |
-| GitHub Secrets     | `BERTH_SIGNING_KEY`       | содержимое `berth-signing.key` целиком (PEM)            |
-| GitHub Variables   | `BERTH_PUBKEY`            | содержимое `berth-signing.pub` (для проверки в CI)      |
-| Сборка приложения  | `BERTH_PUBKEY`            | передаётся в `tauri build` и попадает в бинарь          |
+| GitHub Secrets     | `LATTICE_SIGNING_KEY`       | содержимое `lattice-signing.key` целиком (PEM)            |
+| GitHub Variables   | `LATTICE_PUBKEY`            | содержимое `lattice-signing.pub` (для проверки в CI)      |
+| Сборка приложения  | `LATTICE_PUBKEY`            | передаётся в `tauri build` и попадает в бинарь          |
 
 ## Подписать и проверить
 
 ```bash
 # индекс: подпись над байтами index.json
-BERTH_SIGNING_KEY="$(cat .keys/berth-signing.key)" npm run sign
-BERTH_PUBKEY="$(cat .keys/berth-signing.pub)" npm run sign -- --verify
+LATTICE_SIGNING_KEY="$(cat .keys/lattice-signing.key)" npm run sign
+LATTICE_PUBKEY="$(cat .keys/lattice-signing.pub)" npm run sign -- --verify
 
 # артефакты: подпись над sha256 в нижнем регистре
-BERTH_SIGNING_KEY="$(cat .keys/berth-signing.key)" npm run sign-artifacts
-BERTH_PUBKEY="$(cat .keys/berth-signing.pub)" npm run verify-artifacts
-BERTH_PUBKEY="$(cat .keys/berth-signing.pub)" npm run verify-artifacts -- --require
+LATTICE_SIGNING_KEY="$(cat .keys/lattice-signing.key)" npm run sign-artifacts
+LATTICE_PUBKEY="$(cat .keys/lattice-signing.pub)" npm run verify-artifacts
+LATTICE_PUBKEY="$(cat .keys/lattice-signing.pub)" npm run verify-artifacts -- --require
 ```
 
 Ожидаемый результат — `✓ signature is valid` и `✓ N artifact signature(s) verified`. Если нет,
@@ -57,4 +57,4 @@ BERTH_PUBKEY="$(cat .keys/berth-signing.pub)" npm run verify-artifacts -- --requ
 n3ANaygz8HUTTBGy7Fu+TxANIMqMs9qCCz1TeUxTXfk=
 ```
 
-Он же — значение переменной `BERTH_PUBKEY` для сборки приложения и CI.
+Он же — значение переменной `LATTICE_PUBKEY` для сборки приложения и CI.

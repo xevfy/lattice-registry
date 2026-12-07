@@ -8,28 +8,28 @@
 ```json
 {
   "schemaVersion": 1,
-  "id": "lyrix",
-  "name": "Lyrix",
+  "id": "ion",
+  "name": "Ion",
   "summary": "Текст песен в строке меню macOS",
-  "homepage": "https://github.com/xevfy/lyrix",
-  "source": "xevfy/lyrix",
+  "homepage": "https://github.com/example/ion",
+  "source": "example/ion",
   "tags": ["macos", "music"],
   "releases": [
     {
-      "version": "1.4.0",
+      "version": "0.1.0",
       "channel": "stable",
       "publishedAtMs": 1764547200000,
-      "notesUrl": "https://github.com/xevfy/lyrix/releases/tag/v1.4.0",
+      "notesUrl": "https://github.com/example/ion/releases/tag/v0.1.0",
       "artifacts": [
         {
           "target": { "os": "macos", "arch": "aarch64" },
-          "url": "https://github.com/xevfy/lyrix/releases/download/v1.4.0/lyrix-1.4.0-aarch64.zip",
+          "url": "https://github.com/example/ion/releases/download/v0.1.0/ion-0.1.0-darwin-arm64.tar.gz",
           "sha256": "6c62272e07bb014262b821756295c58c17d571243e0b1c2e6b4b4b8f6f0fa5e3",
           "sizeBytes": 3145728,
           "install": {
             "type": "portable",
-            "stripPrefix": "lyrix-1.4.0/",
-            "executable": "Lyrix.app/Contents/MacOS/Lyrix"
+            "stripPrefix": "ion-0.1.0/",
+            "executable": "Ion.app/Contents/MacOS/Ion"
           }
         }
       ]
@@ -76,7 +76,7 @@
 
 `install.type` — единственное поле, которое определяет поведение. Неизвестный `type` — ошибка.
 
-| type               | Поля                          | Что делает Berth                                        |
+| type               | Поля                          | Что делает Lattice                                        |
 | ------------------ | ----------------------------- | ------------------------------------------------------- |
 | `portable`         | `stripPrefix?`, `executable?` | распаковывает архив в каталог версии, срезает префикс    |
 | `native-installer` | `format`, `silentArgs?`       | запускает системный установщик с массивом аргументов     |
@@ -88,7 +88,7 @@
 Почему `silentArgs` — массив, а не строка: он передаётся в процесс как есть, без shell-разбора.
 Никаких `&&`, пайпов и кавычек внутри аргументов быть не может.
 
-`package-manager` и `native-installer` — **внешние** установки: Berth запускает менеджер или
+`package-manager` и `native-installer` — **внешние** установки: Lattice запускает менеджер или
 установщик, записывает факт установки, но не удаляет чужие файлы и не обещает откат версий.
 В UI такие проекты помечены «внешняя»; запуск — из меню приложений или терминала.
 
@@ -99,14 +99,14 @@
 только payload другой.
 
 ```bash
-BERTH_SIGNING_KEY="$(cat .keys/berth-signing.key)" npm run sign-artifacts
-BERTH_PUBKEY="$(cat .keys/berth-signing.pub)" npm run verify-artifacts
+LATTICE_SIGNING_KEY="$(cat .keys/lattice-signing.key)" npm run sign-artifacts
+LATTICE_PUBKEY="$(cat .keys/lattice-signing.pub)" npm run verify-artifacts
 ```
 
 Правила:
 
 - подпись проверяется до распаковки, вместе с `sha256` и `sizeBytes`;
-- если `signature` указана, но `BERTH_PUBKEY` не задан, установка **отвергается** — нельзя
+- если `signature` указана, но `LATTICE_PUBKEY` не задан, установка **отвергается** — нельзя
   молча понизить доверие;
 - у `package-manager` подпись не ставится: файл качает сам менеджер.
 
@@ -120,11 +120,11 @@ BERTH_PUBKEY="$(cat .keys/berth-signing.pub)" npm run verify-artifacts
   "generatedAtMs": 1767225600000,
   "projects": [
     {
-      "id": "lyrix",
-      "name": "Lyrix",
+      "id": "ion",
+      "name": "Ion",
       "summary": "Текст песен в строке меню macOS",
-      "latest": "1.4.0",
-      "manifestPath": "projects/lyrix.project.json",
+      "latest": "0.1.0",
+      "manifestPath": "projects/ion.project.json",
       "tags": ["macos", "music"],
       "targets": [{ "os": "macos", "arch": "aarch64" }]
     }
@@ -137,7 +137,7 @@ BERTH_PUBKEY="$(cat .keys/berth-signing.pub)" npm run verify-artifacts
 
 ## Конвенции
 
-- Версии — strict semver. Тег `v1.4.0` в GitHub допустим, в манифесте — `1.4.0`.
+- Версии — strict semver. Тег `v0.1.0` в GitHub допустим, в манифесте — `0.1.0`.
 - Пререлиз (`2.0.0-beta.1`) всегда идёт в `beta`, в стабильный канал не попадает.
 - `sha256` берётся из поля `digest` GitHub-релиза; если его нет — asset пропускается,
   а не хэшируется «на доверии».

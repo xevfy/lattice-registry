@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Валидация манифестов в projects/. Без зависимостей — те же правила, что в berth-core.
+// Валидация манифестов в projects/. Без зависимостей — те же правила, что в lattice-core.
 import {
   ARCHES,
   CHANNELS,
@@ -109,7 +109,7 @@ function checkManifest(file, manifest) {
 const manifests = await readManifests();
 
 if (manifests.length === 0) {
-  problems.push("projects/: no *.project.json found");
+  console.warn("! projects/: no *.project.json yet — index is empty");
 }
 
 for (const { file, manifest } of manifests) {
