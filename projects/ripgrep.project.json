@@ -34,7 +34,8 @@
           "sizeBytes": 1857628,
           "install": {
             "type": "portable"
-          }
+          },
+          "signature": "U4r6i2bwtVJRbDfyOqLQYxv0rJN9GJW6CLhgFlVGn0HB2M1BgPfR+kFC+Jm1eB2h7HI7j5fDOrxrKJJEiUyADw=="
         },
         {
           "target": {
@@ -46,7 +47,8 @@
           "sizeBytes": 1970751,
           "install": {
             "type": "portable"
-          }
+          },
+          "signature": "f6UBwYpnm6k7JvIVRp+JCX1EYwxaNTQcJDytjIee5BaJ3AqmGP5VgcWEmDEKxbpqhRkGbIJO+HA2JSQn0LLlCw=="
         },
         {
           "target": {
@@ -58,7 +60,8 @@
           "sizeBytes": 1750703,
           "install": {
             "type": "portable"
-          }
+          },
+          "signature": "Ks6TYcCyl8xl5HfpJ/iCmKKOl8cg8K22DL/nq/zVFwUTgDZhsGsLXfkbnNYvQvcpBkJ7/P/66buSi4ttfEmgCA=="
         },
         {
           "target": {
@@ -70,7 +73,8 @@
           "sizeBytes": 1855282,
           "install": {
             "type": "portable"
-          }
+          },
+          "signature": "uKXp14+C7GdrX+YHPQIjfZQ9dj10yMmWoyXCle09Q+YoCQ1YfEi3t6jU9Wm7cNpZDJhDgfogL/TBf6QzP8FpDA=="
         },
         {
           "target": {
@@ -82,7 +86,8 @@
           "sizeBytes": 1672586,
           "install": {
             "type": "portable"
-          }
+          },
+          "signature": "qRNnvTa+GjJ8NbUUASqv2MKzQZJ+eSE+LLc2vL0NWYtfzO4G6/8Mf6kwaLzFihbgCcAJEt19ypzZQr4q8rz7Ag=="
         },
         {
           "target": {
@@ -94,7 +99,8 @@
           "sizeBytes": 1782487,
           "install": {
             "type": "portable"
-          }
+          },
+          "signature": "D5UUzuDZrUk63hCYmMcM5OQuYlf2qj2GtxLtYNgWIEDhT8+iryRnSTJik/6Et6khA/5CVw3O34MhwLVp6c9MCA=="
         }
       ]
     },
@@ -114,7 +120,8 @@
           "sizeBytes": 1854661,
           "install": {
             "type": "portable"
-          }
+          },
+          "signature": "/+6dWoCwdtSKJn4pUwCYjMHfaW1GrcuNF2CcGyGqQXV3I1Vk9lpPBeHxEmBCoWTlPbpH6BV1SrsHzqiJhkubCg=="
         },
         {
           "target": {
@@ -130,7 +137,8 @@
             "silentArgs": [
               "-y"
             ]
-          }
+          },
+          "signature": "keg/EJRQNgc8FkB8vVkFa6MPaID2c0vn+9PySO6+n5dNRaSRGOvDgwljLIkZMbIYwsUEY9o2dZZu2w6VCQTeDA=="
         },
         {
           "target": {
@@ -142,7 +150,8 @@
           "sizeBytes": 1764284,
           "install": {
             "type": "portable"
-          }
+          },
+          "signature": "7dk/N5rdHnLdHvtcoNHiVcpeLlpv1/PmjgF8yeD81pkPOGMxmuj6SkCLkB3ZVC5rcsTaOKx+F97tJsMIkgCnDg=="
         },
         {
           "target": {
@@ -154,7 +163,8 @@
           "sizeBytes": 1878284,
           "install": {
             "type": "portable"
-          }
+          },
+          "signature": "jR5LlQ38El8iJ2FERlnPY/ttD7X6BgcHUMJQsU59d6/u1JRB/FciuPreiKY8rO9MkhH/59So2G4aCsqV071NAg=="
         },
         {
           "target": {
@@ -166,7 +176,8 @@
           "sizeBytes": 1640124,
           "install": {
             "type": "portable"
-          }
+          },
+          "signature": "JvHbOF3btJIULLIHSVMk5pqNSpxd48mzmTfcgIfTw++8jjVfNe7GRmznu/yYOJUdUFGWxApKe6AlmSzSTEN3Bg=="
         },
         {
           "target": {
@@ -178,7 +189,8 @@
           "sizeBytes": 1789611,
           "install": {
             "type": "portable"
-          }
+          },
+          "signature": "loNWyP0gJq+/IDT5lTnPXXQfb6bXOCOMos7tW/MqBaup1OLHw7znIFYl8FQsKVg0LID029HfCCnHKVWArwUzCw=="
         }
       ]
     },
@@ -198,7 +210,8 @@
           "sizeBytes": 1869959,
           "install": {
             "type": "portable"
-          }
+          },
+          "signature": "tTjLyHt/pKaGD2wOYFRrTkzLztjjw99SYfknEi+StU9hMBfnsM5/zLV4vfGYexsxHBlxGOPeX1YKqqp8BWXHDg=="
         },
         {
           "target": {
@@ -214,7 +227,8 @@
             "silentArgs": [
               "-y"
             ]
-          }
+          },
+          "signature": "hsw/bGF9tWsU30WZMMbTHeSNkJsuPfX8Br68DXREIO0t2Z6AykDtgqsjRiMT5TZjLQ0o1tZ9klU4dGu9mHRCDQ=="
         },
         {
           "target": {
@@ -226,7 +240,8 @@
           "sizeBytes": 1777930,
           "install": {
             "type": "portable"
-          }
+          },
+          "signature": "CbXA73RhUAezLWYrJGnKVS1fPk6ithdtRoUFhrouS7YoqkX/LSo5jsRglJtFE8cxXsofXWZ0wo9Rd57AccNHAg=="
         },
         {
           "target": {
@@ -238,7 +253,8 @@
           "sizeBytes": 1894127,
           "install": {
             "type": "portable"
-          }
+          },
+          "signature": "qQLzGhFJhW/ZViEKGBOwml7fd+3tP6JzgU1gATOlYfeq6pR5NudOCBD3jxJkiK774jKkZBZ8WYhvVM7ezShdDw=="
         },
         {
           "target": {
@@ -250,7 +266,8 @@
           "sizeBytes": 1675460,
           "install": {
             "type": "portable"
-          }
+          },
+          "signature": "9urbFU1d1XE83f7PS/79Ja16HmhDrtdTXUU+DkGmhk1Cx885r3cdcOhbRj7DH/xZWsgZcGe8Qw8MmD+yCg2dAw=="
         },
         {
           "target": {
@@ -262,7 +279,8 @@
           "sizeBytes": 1810687,
           "install": {
             "type": "portable"
-          }
+          },
+          "signature": "8GvCcQxICMfIBHV+XKZ8z/1ZI/skXaAsUP7dDggmpORotzo8wDjpEInaFMr3hk/C0KXY1Pvr0ht0FVgm4pZDAQ=="
         }
       ]
     },
@@ -282,7 +300,8 @@
           "sizeBytes": 1864542,
           "install": {
             "type": "portable"
-          }
+          },
+          "signature": "HgwDNz/algeZ/mJ/3Wie0VK3IxreMSDpnCTllncIwXK/S4SsnaCGeJMMN6arUyBL9J3S1rWs2DBioLzT43qWDA=="
         },
         {
           "target": {
@@ -298,7 +317,8 @@
             "silentArgs": [
               "-y"
             ]
-          }
+          },
+          "signature": "CdS7UjyBMt9jJ2uuHFDahh2EBPYJObx29cpp7opI7rVKeyqrLzTJDpRUNuB4fKkMO/a2S6keESUEic40LXYNDA=="
         },
         {
           "target": {
@@ -310,7 +330,8 @@
           "sizeBytes": 1775660,
           "install": {
             "type": "portable"
-          }
+          },
+          "signature": "G/2c2PvOSmXIqOkcmhEk5yDUtlz3WBmQbhUVI72O+r5Jqr4PKxjQt10sd3TvKpA/a7Gxxtr7ECb2blkKedllDQ=="
         },
         {
           "target": {
@@ -322,7 +343,8 @@
           "sizeBytes": 1887368,
           "install": {
             "type": "portable"
-          }
+          },
+          "signature": "p0T3Ii3zBRs+CeWF16D+E2fQNHKqa48lCGCwWdLUz838RiTeIxHcjIELh4IGGBXql2JZ0ncdkVwh62DWlOeYAw=="
         },
         {
           "target": {
@@ -334,7 +356,8 @@
           "sizeBytes": 1673744,
           "install": {
             "type": "portable"
-          }
+          },
+          "signature": "bELKxE0yqfeYEbdiFl2TjL6Xq+4iFxIYNDRdBQhcvu19KYusZKCWuuRAhSo1JeQxQz4HYZ624PxWSNx4ga73Cw=="
         },
         {
           "target": {
@@ -346,7 +369,8 @@
           "sizeBytes": 1805250,
           "install": {
             "type": "portable"
-          }
+          },
+          "signature": "H2CONecfFo02X/jemscpl9QA6/45FSuCGa8iNTOJEixLtc4JCtJo6AT9iIDMt6oSnBTJzHLiG6e52vSqswuADg=="
         }
       ]
     }

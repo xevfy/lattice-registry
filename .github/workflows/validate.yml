@@ -36,3 +36,13 @@ jobs:
             exit 0
           fi
           node scripts/sign-index.mjs --verify
+
+      - name: Verify artifact signatures if present
+        env:
+          BERTH_PUBKEY: ${{ vars.BERTH_PUBKEY }}
+        run: |
+          if [ -z "$BERTH_PUBKEY" ]; then
+            echo "BERTH_PUBKEY variable is not set — skipping"
+            exit 0
+          fi
+          node scripts/sign-artifacts.mjs --verify

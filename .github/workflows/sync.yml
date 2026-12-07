@@ -38,6 +38,11 @@ jobs:
       - name: Build index
         run: node scripts/build-index.mjs
 
+      - name: Sign artifacts
+        env:
+          BERTH_SIGNING_KEY: ${{ secrets.BERTH_SIGNING_KEY }}
+        run: node scripts/sign-artifacts.mjs
+
       - name: Sign index
         env:
           BERTH_SIGNING_KEY: ${{ secrets.BERTH_SIGNING_KEY }}

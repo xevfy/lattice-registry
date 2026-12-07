@@ -3,14 +3,16 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Каталог проектов Berth: манифесты, индекс, подпись",
+  "description": "\u041a\u0430\u0442\u0430\u043b\u043e\u0433 \u043f\u0440\u043e\u0435\u043a\u0442\u043e\u0432 Berth: \u043c\u0430\u043d\u0438\u0444\u0435\u0441\u0442\u044b, \u0438\u043d\u0434\u0435\u043a\u0441, \u043f\u043e\u0434\u043f\u0438\u0441\u044c",
   "scripts": {
     "validate": "node scripts/validate.mjs",
     "build": "node scripts/build-index.mjs",
     "check": "node scripts/build-index.mjs --check",
     "sync": "node scripts/sync-releases.mjs",
     "sign": "node scripts/sign-index.mjs",
-    "keygen": "node scripts/keygen.mjs"
+    "keygen": "node scripts/keygen.mjs",
+    "sign-artifacts": "node scripts/sign-artifacts.mjs",
+    "verify-artifacts": "node scripts/sign-artifacts.mjs --verify"
   },
   "engines": {
     "node": ">=22"

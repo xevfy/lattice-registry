@@ -24,15 +24,23 @@ npm run keygen
 | GitHub Variables   | `BERTH_PUBKEY`            | содержимое `berth-signing.pub` (для проверки в CI)      |
 | Сборка приложения  | `BERTH_PUBKEY`            | передаётся в `tauri build` и попадает в бинарь          |
 
-## Проверить
+## Подписать и проверить
 
 ```bash
+# индекс: подпись над байтами index.json
 BERTH_SIGNING_KEY="$(cat .keys/berth-signing.key)" npm run sign
 BERTH_PUBKEY="$(cat .keys/berth-signing.pub)" npm run sign -- --verify
+
+# артефакты: подпись над sha256 в нижнем регистре
+BERTH_SIGNING_KEY="$(cat .keys/berth-signing.key)" npm run sign-artifacts
+BERTH_PUBKEY="$(cat .keys/berth-signing.pub)" npm run verify-artifacts
+BERTH_PUBKEY="$(cat .keys/berth-signing.pub)" npm run verify-artifacts -- --require
 ```
 
-Ожидаемый результат — `✓ signature is valid`. Если нет, значит ключ и подпись не совпадают:
-проверь, что подписывали именно тот `index.json`, который лежит в репозитории.
+Ожидаемый результат — `✓ signature is valid` и `✓ N artifact signature(s) verified`. Если нет,
+значит ключ и подпись не совпадают: проверь, что подписывали именно тот `index.json`/манифест,
+который лежит в репозитории. `--require` в CI делает отсутствие подписи артефакта ошибкой;
+без него неподписанные артефакты просто считаются (`N unsigned`).
 
 ## Ротация
 

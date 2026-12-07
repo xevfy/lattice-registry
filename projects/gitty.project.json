@@ -5,7 +5,10 @@
   "summary": "Лёгкий клиент для git: статус, коммиты и ветки в одной панели, без Electron.",
   "homepage": "https://github.com/xevfy/gitty",
   "source": "xevfy/gitty",
-  "tags": ["dev", "git"],
+  "tags": [
+    "dev",
+    "git"
+  ],
   "releases": [
     {
       "version": "2.1.0",
@@ -14,22 +17,36 @@
       "notesUrl": "https://github.com/xevfy/gitty/releases/tag/v2.1.0",
       "artifacts": [
         {
-          "target": { "os": "windows", "arch": "x86_64" },
+          "target": {
+            "os": "windows",
+            "arch": "x86_64"
+          },
           "url": "https://github.com/xevfy/gitty/releases/download/v2.1.0/gitty_2.1.0_x64-setup.msi",
           "sha256": "a3b1c2d3e4f5061728394a5b6c7d8e9f0a1b2c3d4e5f60718293a4b5c6d7e8f9",
           "sizeBytes": 18874368,
           "install": {
             "type": "native-installer",
             "format": "msi",
-            "silentArgs": ["/qn", "/norestart"]
-          }
+            "silentArgs": [
+              "/qn",
+              "/norestart"
+            ]
+          },
+          "signature": "ftvol8ZCAs7apJis9u+/vBEB22NYsRrHYw2NwHgZyh28TxOKx4V1DvW/Y3Z20LRy5pjVomoNYcQRO0qYnReHAA=="
         },
         {
-          "target": { "os": "macos", "arch": "aarch64" },
+          "target": {
+            "os": "macos",
+            "arch": "aarch64"
+          },
           "url": "https://github.com/xevfy/gitty/releases/download/v2.1.0/gitty_2.1.0_aarch64.dmg",
           "sha256": "b7c8d9e0f1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f7081920a3b4",
           "sizeBytes": 22020096,
-          "install": { "type": "native-installer", "format": "dmg" }
+          "install": {
+            "type": "native-installer",
+            "format": "dmg"
+          },
+          "signature": "KNBwnB3/aNvjm5LvhTbFV9pMCW8ibNxHKd+ChNx5H6YrNW2PXzffCFcFR7r0XNkvZRrN3ziFTMgbnGgyis1SCQ=="
         }
       ]
     }
