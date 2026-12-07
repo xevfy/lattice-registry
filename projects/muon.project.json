@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "muon",
+  "name": "Muon",
+  "summary": "Skeleton CLI for the Lattice smoke test",
+  "homepage": "https://github.com/xevfy/muon",
+  "source": "xevfy/muon",
+  "tags": [
+    "cli",
+    "skeleton"
+  ],
+  "releases": [
+    {
+      "version": "0.1.0",
+      "channel": "stable",
+      "publishedAtMs": 1796680863509,
+      "notesUrl": "https://github.com/xevfy/muon/releases/tag/v0.1.0",
+      "artifacts": [
+        {
+          "target": {
+            "os": "macos",
+            "arch": "aarch64"
+          },
+          "url": "https://github.com/xevfy/muon/releases/download/v0.1.0/muon-0.1.0-darwin-arm64.tar.gz",
+          "sha256": "cc5b868f32d66025a286c7495e66f929bf1a4aac14f518294745b4f9d7ad2ec3",
+          "sizeBytes": 326,
+          "install": {
+            "type": "portable",
+            "stripPrefix": "muon-0.1.0/",
+            "executable": "muon"
+          },
+          "signature": "lZwb6nrwMNxieYUuh4XXOYokjHgoMI0njUkjs4FPdh1GhgpuZ5lF4vz8xxI934sK+OTuQsUHDal6881p+6DIAg=="
+        },
+        {
+          "target": {
+            "os": "linux",
+            "arch": "x86_64"
+          },
+          "url": "https://github.com/xevfy/muon/releases/download/v0.1.0/muon-0.1.0-linux-x86_64.tar.gz",
+          "sha256": "cc5b868f32d66025a286c7495e66f929bf1a4aac14f518294745b4f9d7ad2ec3",
+          "sizeBytes": 326,
+          "install": {
+            "type": "portable",
+            "stripPrefix": "muon-0.1.0/",
+            "executable": "muon"
+          },
+          "signature": "lZwb6nrwMNxieYUuh4XXOYokjHgoMI0njUkjs4FPdh1GhgpuZ5lF4vz8xxI934sK+OTuQsUHDal6881p+6DIAg=="
+        },
+        {
+          "target": {
+            "os": "windows",
+            "arch": "x86_64"
+          },
+          "url": "https://github.com/xevfy/muon/releases/download/v0.1.0/muon-0.1.0-windows-x86_64.zip",
+          "sha256": "8cb6295acf908298e6069208b37587d726d17288da547457090c54c79f44e3fa",
+          "sizeBytes": 812,
+          "install": {
+            "type": "portable",
+            "stripPrefix": "muon-0.1.0/",
+            "executable": "muon.cmd"
+          },
+          "signature": "qESROKF5b9Dl8ZaKNZDfZ04wh8hq43O7bdQzdl6Chv8XlZsFFfOU7GVhzfeQtteilIdIctQ09PsHCoLABzLUDw=="
+        }
+      ]
+    }
+  ]
+}

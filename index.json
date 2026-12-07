@@ -1,5 +1,56 @@
 {
   "schemaVersion": 1,
-  "generatedAtMs": 1796665171544,
-  "projects": []
+  "generatedAtMs": 1796680867204,
+  "projects": [
+    {
+      "id": "ion",
+      "name": "Ion",
+      "summary": "Skeleton CLI for the Lattice smoke test",
+      "latest": "0.1.0",
+      "manifestPath": "projects/ion.project.json",
+      "tags": [
+        "cli",
+        "skeleton"
+      ],
+      "targets": [
+        {
+          "os": "macos",
+          "arch": "aarch64"
+        },
+        {
+          "os": "linux",
+          "arch": "x86_64"
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64"
+        }
+      ]
+    },
+    {
+      "id": "muon",
+      "name": "Muon",
+      "summary": "Skeleton CLI for the Lattice smoke test",
+      "latest": "0.1.0",
+      "manifestPath": "projects/muon.project.json",
+      "tags": [
+        "cli",
+        "skeleton"
+      ],
+      "targets": [
+        {
+          "os": "macos",
+          "arch": "aarch64"
+        },
+        {
+          "os": "linux",
+          "arch": "x86_64"
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64"
+        }
+      ]
+    }
+  ]
 }
