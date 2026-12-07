@@ -19,8 +19,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # Нужен PAT: GITHUB_TOKEN не видит релизы соседних репозиториев.
-          token: ${{ secrets.REGISTRY_SYNC_TOKEN }}
+          # Публичные репозитории доступны и GITHUB_TOKEN; приватные потребуют PAT.
+          token: ${{ github.token }}
 
       - uses: actions/setup-node@v4
         with:
@@ -28,7 +28,7 @@ jobs:
 
       - name: Sync releases from GitHub
         env:
-          GITHUB_TOKEN: ${{ secrets.REGISTRY_SYNC_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
           LATTICE_OWNER: ${{ github.repository_owner }}
         run: node scripts/sync-releases.mjs
 
