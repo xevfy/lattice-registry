@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAtMs": 1796844133241,
+  "generatedAtMs": 1796852716062,
   "projects": [
     {
       "id": "ion",
@@ -49,6 +49,25 @@
         {
           "os": "windows",
           "arch": "x86_64"
+        }
+      ]
+    },
+    {
+      "id": "phonon",
+      "name": "Phonon",
+      "summary": "Local music player for macOS, Windows and Linux with a Material Design 3 interface.",
+      "latest": "0.3.0",
+      "manifestPath": "projects/phonon.project.json",
+      "tags": [
+        "desktop",
+        "music-player",
+        "rust",
+        "tauri"
+      ],
+      "targets": [
+        {
+          "os": "macos",
+          "arch": "aarch64"
         }
       ]
     }
