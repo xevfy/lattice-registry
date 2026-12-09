@@ -13,6 +13,65 @@
   ],
   "releases": [
     {
+      "version": "0.4.0",
+      "channel": "stable",
+      "publishedAtMs": 1796859393000,
+      "notesUrl": "https://github.com/xevfy/phonon/releases/tag/v0.4.0",
+      "artifacts": [
+        {
+          "target": {
+            "os": "linux",
+            "arch": "x86_64"
+          },
+          "url": "https://github.com/xevfy/phonon/releases/download/v0.4.0/Phonon-0.4.0-linux-amd64.AppImage",
+          "sha256": "4304f95e557886a74793a6f191cd1a63b0b5b155406fd212d6acb72caddd40f8",
+          "sizeBytes": 90212856,
+          "install": {
+            "type": "raw"
+          }
+        },
+        {
+          "target": {
+            "os": "macos",
+            "arch": "aarch64"
+          },
+          "url": "https://github.com/xevfy/phonon/releases/download/v0.4.0/Phonon-0.4.0-darwin-aarch64.app.tar.gz",
+          "sha256": "7821bf3472c3abbb230be423a434b541c76a241330cc71b3ba1dc6776b80eaf1",
+          "sizeBytes": 12087718,
+          "install": {
+            "type": "portable",
+            "executable": "Phonon.app/Contents/MacOS/phonon"
+          }
+        },
+        {
+          "target": {
+            "os": "macos",
+            "arch": "x86_64"
+          },
+          "url": "https://github.com/xevfy/phonon/releases/download/v0.4.0/Phonon-0.4.0-darwin-x86_64.app.tar.gz",
+          "sha256": "f19769e6b1faa2dae55e2440fd9c1f85d9a2c6c2774cce7244047cd0922e976c",
+          "sizeBytes": 12570255,
+          "install": {
+            "type": "portable",
+            "executable": "Phonon.app/Contents/MacOS/phonon"
+          }
+        },
+        {
+          "target": {
+            "os": "windows",
+            "arch": "x86_64"
+          },
+          "url": "https://github.com/xevfy/phonon/releases/download/v0.4.0/Phonon-0.4.0-windows-x86_64.zip",
+          "sha256": "9becc65f4dcfe89d04481f508ef8c9ccfa3e3253474782c0a4eebd246395fa00",
+          "sizeBytes": 12087996,
+          "install": {
+            "type": "portable",
+            "executable": "phonon.exe"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.3.0",
       "channel": "stable",
       "publishedAtMs": 1796852648000,
@@ -27,8 +86,7 @@
           "sha256": "1c37d9a2ecf3a2f836b850aeb13cb93642dc34284cb2eec543e998eb42b8c5f6",
           "sizeBytes": 89475712,
           "install": {
-            "type": "raw",
-            "executable": "Phonon.AppImage"
+            "type": "portable"
           }
         },
         {
