@@ -30,6 +30,19 @@
             "type": "portable",
             "executable": "Phonon.app/Contents/MacOS/phonon"
           }
+        },
+        {
+          "target": {
+            "os": "macos",
+            "arch": "x86_64"
+          },
+          "url": "https://github.com/xevfy/phonon/releases/download/v0.3.0/Phonon-0.3.0-darwin-x64.app.tar.gz",
+          "sha256": "85adda5297a7568cb7df33f6fff4f67df9325a0f66bbec7ee5b8038316bfc948",
+          "sizeBytes": 12528423,
+          "install": {
+            "type": "portable",
+            "executable": "Phonon.app/Contents/MacOS/phonon"
+          }
         }
       ]
     }
