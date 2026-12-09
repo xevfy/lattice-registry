@@ -50,8 +50,8 @@ jobs:
 
       - name: Commit changes
         run: |
-          git config user.name "lonestill"
-          git config user.email "admin@lonestill.uk"
+          git config user.name "xevfy"
+          git config user.email "365775169+xevfy@users.noreply.github.com"
           git add projects index.json index.json.sig
           if git diff --cached --quiet; then
             echo "no changes"
