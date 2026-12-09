@@ -101,7 +101,11 @@ function compatibleWithStrategy(kind, install) {
   if (install.type === "portable") {
     return ["tar-gz", "tar-xz", "tar-bz2", "zip", "7z", "app-tar-gz"].includes(kind);
   }
-  if (install.type === "raw") return kind === "appimage";
+  if (install.type === "raw") {
+    // Голый AppImage или архив, внутри которого лежит исполняемый файл
+    // без своей раскладки (как portable tar.gz у phonon).
+    return kind === "appimage" || ["tar-gz", "tar-xz", "tar-bz2", "zip", "7z"].includes(kind);
+  }
   if (install.type === "native-installer") return install.format === kind;
 
   return false;
