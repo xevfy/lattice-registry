@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAtMs": 1796854044752,
+  "generatedAtMs": 1796854403385,
   "projects": [
     {
       "id": "phonon",
@@ -16,11 +16,19 @@
       ],
       "targets": [
         {
+          "os": "linux",
+          "arch": "x86_64"
+        },
+        {
           "os": "macos",
           "arch": "aarch64"
         },
         {
           "os": "macos",
+          "arch": "x86_64"
+        },
+        {
+          "os": "windows",
           "arch": "x86_64"
         }
       ]
