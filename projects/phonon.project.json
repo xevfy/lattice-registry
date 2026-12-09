@@ -23,11 +23,12 @@
             "os": "linux",
             "arch": "x86_64"
           },
-          "url": "https://github.com/xevfy/phonon/releases/download/v0.4.0/Phonon-0.4.0-linux-amd64.AppImage",
-          "sha256": "4304f95e557886a74793a6f191cd1a63b0b5b155406fd212d6acb72caddd40f8",
-          "sizeBytes": 90212856,
+          "url": "https://github.com/xevfy/phonon/releases/download/v0.4.0/Phonon-0.4.0-linux-x86_64.tar.gz",
+          "sha256": "0fe43564fe244b89ab9bc97e9444efbc648b2b9771b0027f1bde342a4321a02d",
+          "sizeBytes": 89510409,
           "install": {
-            "type": "raw"
+            "type": "raw",
+            "executable": "Phonon.AppImage"
           }
         },
         {
@@ -86,7 +87,8 @@
           "sha256": "1c37d9a2ecf3a2f836b850aeb13cb93642dc34284cb2eec543e998eb42b8c5f6",
           "sizeBytes": 89475712,
           "install": {
-            "type": "portable"
+            "type": "raw",
+            "executable": "Phonon.AppImage"
           }
         },
         {
