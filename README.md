@@ -7,9 +7,9 @@ GitHub API в рантайме не вызывается.
 ## Структура
 
 ```
-projects/            # <id>.project.json — по одному на проект (сейчас пусто)
+projects/            # <id>.project.json — по одному на проект (сейчас ion и muon)
 schema/              # JSON Schema для манифеста и индекса
-scripts/             # validate, build-index, sign-index, sign-artifacts, sync-releases, keygen
+scripts/             # validate, build-index, sign-index, sync-releases, keygen
 index.json           # генерируется
 index.json.sig       # ed25519-подпись индекса
 ```

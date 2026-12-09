@@ -10,9 +10,7 @@
     "check": "node scripts/build-index.mjs --check",
     "sync": "node scripts/sync-releases.mjs",
     "sign": "node scripts/sign-index.mjs",
-    "keygen": "node scripts/keygen.mjs",
-    "sign-artifacts": "node scripts/sign-artifacts.mjs",
-    "verify-artifacts": "node scripts/sign-artifacts.mjs --verify"
+    "keygen": "node scripts/keygen.mjs"
   },
   "engines": {
     "node": ">=22"

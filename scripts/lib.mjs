@@ -11,7 +11,7 @@ export const SIGNATURE_PATH = path.join(ROOT, "index.json.sig");
 export const SCHEMA_VERSION = 1;
 export const OSES = ["macos", "linux", "windows"];
 export const ARCHES = ["x86_64", "aarch64"];
-export const STRATEGY_TYPES = ["portable", "native-installer", "package-manager", "raw"];
+export const STRATEGY_TYPES = ["portable", "native-installer", "raw"];
 export const CHANNELS = ["stable", "beta", "nightly"];
 
 export const ID_PATTERN = /^[a-z0-9][a-z0-9-]{0,46}[a-z0-9]$/;

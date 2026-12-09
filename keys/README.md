@@ -30,17 +30,10 @@ npm run keygen
 # индекс: подпись над байтами index.json
 LATTICE_SIGNING_KEY="$(cat .keys/lattice-signing.key)" npm run sign
 LATTICE_PUBKEY="$(cat .keys/lattice-signing.pub)" npm run sign -- --verify
-
-# артефакты: подпись над sha256 в нижнем регистре
-LATTICE_SIGNING_KEY="$(cat .keys/lattice-signing.key)" npm run sign-artifacts
-LATTICE_PUBKEY="$(cat .keys/lattice-signing.pub)" npm run verify-artifacts
-LATTICE_PUBKEY="$(cat .keys/lattice-signing.pub)" npm run verify-artifacts -- --require
 ```
 
-Ожидаемый результат — `✓ signature is valid` и `✓ N artifact signature(s) verified`. Если нет,
-значит ключ и подпись не совпадают: проверь, что подписывали именно тот `index.json`/манифест,
-который лежит в репозитории. `--require` в CI делает отсутствие подписи артефакта ошибкой;
-без него неподписанные артефакты просто считаются (`N unsigned`).
+Ожидаемый результат — `✓ signature is valid`. Если нет, значит ключ и подпись не совпадают:
+проверь, что подписывали именно тот `index.json`, который лежит в репозитории.
 
 ## Ротация
 

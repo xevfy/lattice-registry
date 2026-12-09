@@ -28,8 +28,7 @@
             "type": "portable",
             "stripPrefix": "ion-0.1.0/",
             "executable": "ion"
-          },
-          "signature": "QHjhm2wiD/VJyTM1pwUAH6MaB8WhfvHDeLVE+ivvaOBYjOHTpcCSSVtvUYvJHiu8BiajFeHIO1wz1gl66gNRCw=="
+          }
         },
         {
           "target": {
@@ -43,8 +42,7 @@
             "type": "portable",
             "stripPrefix": "ion-0.1.0/",
             "executable": "ion"
-          },
-          "signature": "QHjhm2wiD/VJyTM1pwUAH6MaB8WhfvHDeLVE+ivvaOBYjOHTpcCSSVtvUYvJHiu8BiajFeHIO1wz1gl66gNRCw=="
+          }
         },
         {
           "target": {
@@ -58,8 +56,7 @@
             "type": "portable",
             "stripPrefix": "ion-0.1.0/",
             "executable": "ion.cmd"
-          },
-          "signature": "nvfsaA0Zf6I7/rDLa6WNwrKYQXWXuBgJv96iR5sQbS5pmWNLfMDPNixbEMfnm0M4NSigbG/79viIslN6Y9MFBA=="
+          }
         }
       ]
     }

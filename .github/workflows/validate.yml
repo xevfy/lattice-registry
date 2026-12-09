@@ -36,13 +36,3 @@ jobs:
             exit 0
           fi
           node scripts/sign-index.mjs --verify
-
-      - name: Verify artifact signatures if present
-        env:
-          LATTICE_PUBKEY: ${{ vars.LATTICE_PUBKEY }}
-        run: |
-          if [ -z "$LATTICE_PUBKEY" ]; then
-            echo "LATTICE_PUBKEY variable is not set — skipping"
-            exit 0
-          fi
-          node scripts/sign-artifacts.mjs --verify

@@ -28,8 +28,7 @@
             "type": "portable",
             "stripPrefix": "muon-0.1.0/",
             "executable": "muon"
-          },
-          "signature": "lZwb6nrwMNxieYUuh4XXOYokjHgoMI0njUkjs4FPdh1GhgpuZ5lF4vz8xxI934sK+OTuQsUHDal6881p+6DIAg=="
+          }
         },
         {
           "target": {
@@ -43,8 +42,7 @@
             "type": "portable",
             "stripPrefix": "muon-0.1.0/",
             "executable": "muon"
-          },
-          "signature": "lZwb6nrwMNxieYUuh4XXOYokjHgoMI0njUkjs4FPdh1GhgpuZ5lF4vz8xxI934sK+OTuQsUHDal6881p+6DIAg=="
+          }
         },
         {
           "target": {
@@ -58,8 +56,7 @@
             "type": "portable",
             "stripPrefix": "muon-0.1.0/",
             "executable": "muon.cmd"
-          },
-          "signature": "qESROKF5b9Dl8ZaKNZDfZ04wh8hq43O7bdQzdl6Chv8XlZsFFfOU7GVhzfeQtteilIdIctQ09PsHCoLABzLUDw=="
+          }
         }
       ]
     }

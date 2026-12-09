@@ -38,11 +38,6 @@ jobs:
       - name: Build index
         run: node scripts/build-index.mjs
 
-      - name: Sign artifacts
-        env:
-          LATTICE_SIGNING_KEY: ${{ secrets.LATTICE_SIGNING_KEY }}
-        run: node scripts/sign-artifacts.mjs
-
       - name: Sign index
         env:
           LATTICE_SIGNING_KEY: ${{ secrets.LATTICE_SIGNING_KEY }}

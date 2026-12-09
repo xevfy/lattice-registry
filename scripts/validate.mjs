@@ -91,9 +91,6 @@ function checkManifest(file, manifest) {
         return;
       }
 
-      if (install.type === "package-manager" && typeof install.package !== "string") {
-        fail(file, `${at}.install.package`, "required for package-manager");
-      }
       if (install.type === "native-installer" && typeof install.format !== "string") {
         fail(file, `${at}.install.format`, "required for native-installer");
       }

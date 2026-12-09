@@ -68,7 +68,6 @@
         "url": { "type": "string", "format": "uri", "pattern": "^https://" },
         "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
         "sizeBytes": { "type": "integer", "minimum": 1 },
-        "signature": { "type": "string", "description": "Опциональная base64-подпись артефакта." },
         "install": { "$ref": "#/$defs/install" }
       }
     },
@@ -76,7 +75,6 @@
       "oneOf": [
         { "$ref": "#/$defs/portable" },
         { "$ref": "#/$defs/nativeInstaller" },
-        { "$ref": "#/$defs/packageManager" },
         { "$ref": "#/$defs/raw" }
       ]
     },
@@ -102,16 +100,6 @@
           "items": { "type": "string" },
           "description": "Аргументы тихого режима; передаются массивом, без shell."
         }
-      }
-    },
-    "packageManager": {
-      "type": "object",
-      "required": ["type", "manager", "package"],
-      "additionalProperties": false,
-      "properties": {
-        "type": { "const": "package-manager" },
-        "manager": { "enum": ["brew", "winget", "scoop", "apt", "dnf", "pacman"] },
-        "package": { "type": "string", "minLength": 1 }
       }
     },
     "raw": {
