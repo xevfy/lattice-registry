@@ -57,6 +57,85 @@ function preference(name) {
   return score;
 }
 
+/** Тип упаковки по имени ассета. По нему переносим ручную стратегию на новые релизы. */
+function archiveKind(name) {
+  const lower = name.toLowerCase();
+
+  if (lower.endsWith(".app.tar.gz")) return "app-tar-gz";
+  if (lower.endsWith(".appimage.tar.gz")) return "updater-tar-gz";
+  if (lower.endsWith(".nsis.zip") || lower.endsWith(".msi.zip")) return "updater-zip";
+  if (lower.endsWith(".tar.gz") || lower.endsWith(".tgz")) return "tar-gz";
+  if (lower.endsWith(".tar.xz")) return "tar-xz";
+  if (lower.endsWith(".tar.bz2")) return "tar-bz2";
+  if (lower.endsWith(".zip")) return "zip";
+  if (lower.endsWith(".7z")) return "7z";
+  if (lower.endsWith(".appimage")) return "appimage";
+  if (lower.endsWith(".dmg")) return "dmg";
+  if (lower.endsWith(".pkg")) return "pkg";
+  if (lower.endsWith(".msi")) return "msi";
+  if (lower.endsWith(".exe")) return "exe";
+  if (lower.endsWith(".deb")) return "deb";
+  if (lower.endsWith(".rpm")) return "rpm";
+
+  return null;
+}
+
+/**
+ * Артефакты, которые Tauri создаёт только для собственного апдейтера.
+ * Для Lattice они бесполезны: внутри лежит установщик или AppImage с
+ * версионированным именем, а не стабильный portable-набор.
+ */
+function updaterOnly(name) {
+  const lower = name.toLowerCase();
+  return (
+    lower.endsWith(".appimage.tar.gz") ||
+    lower.endsWith(".nsis.zip") ||
+    lower.endsWith(".msi.zip")
+  );
+}
+
+/** Совместима ли упаковка с ручной стратегией из предыдущего манифеста. */
+function compatibleWithStrategy(kind, install) {
+  if (!install) return false;
+
+  if (install.type === "portable") {
+    return ["tar-gz", "tar-xz", "tar-bz2", "zip", "7z", "app-tar-gz"].includes(kind);
+  }
+  if (install.type === "raw") return kind === "appimage";
+  if (install.type === "native-installer") return install.format === kind;
+
+  return false;
+}
+
+/**
+ * Ручные стратегии из существующего манифеста.
+ *
+ * Синк не должен превращать portable-архив обратно в dmg/msi/deb только потому,
+ * что у него выше эвристический приоритет. Ключ по target+kind переносит выбор
+ * на следующий релиз, ключ по target — запасной вариант для смены упаковки.
+ */
+function preservedIndex(existing) {
+  const byKind = new Map();
+  const byTarget = new Map();
+
+  for (const release of existing?.releases ?? []) {
+    for (const artifact of release.artifacts ?? []) {
+      const { os, arch } = artifact.target ?? {};
+      if (!os || !arch || !artifact.install) continue;
+
+      const targetKey = `${os}-${arch}`;
+      if (!byTarget.has(targetKey)) byTarget.set(targetKey, artifact.install);
+
+      const fileName = (artifact.url ?? "").split("/").pop()?.split("?")[0] ?? "";
+      const kind = archiveKind(fileName);
+      const key = `${targetKey}-${kind}`;
+      if (kind && !byKind.has(key)) byKind.set(key, artifact.install);
+    }
+  }
+
+  return { byKind, byTarget };
+}
+
 /** Оставить по одному артефакту на платформу, отсортировать для стабильных дифов. */
 function dedupeTargets(entries) {
   const best = new Map();
@@ -66,7 +145,7 @@ function dedupeTargets(entries) {
     const key = `${os}-${arch}`;
     const current = best.get(key);
 
-    if (!current || preference(entry.name) > preference(current.name)) {
+    if (!current || entry.score > current.score) {
       best.set(key, entry);
     }
   }
@@ -163,6 +242,7 @@ async function buildManifest(owner, repo, existing) {
 
   if (usable.length === 0) return { manifest: null, reason: "no releases" };
 
+  const preserved = preservedIndex(existing);
   const published = [];
 
   for (const release of usable) {
@@ -177,6 +257,10 @@ async function buildManifest(owner, repo, existing) {
       const digest = typeof asset.digest === "string" ? asset.digest : "";
 
       if (!target || !strategy) continue;
+      if (updaterOnly(asset.name)) {
+        console.warn(`  ! ${owner}/${repo}: ${asset.name} — только для апдейтера, пропущен`);
+        continue;
+      }
       if (preference(asset.name) <= -20) {
         console.warn(`  ! ${owner}/${repo}: ${asset.name} — служебный файл, пропущен`);
         continue;
@@ -186,14 +270,31 @@ async function buildManifest(owner, repo, existing) {
         continue;
       }
 
+      const kind = archiveKind(asset.name);
+      const targetKey = `${target.os}-${target.arch}`;
+      let install = strategy;
+      let score = preference(asset.name);
+
+      if (strategy.type === "portable" && kind) {
+        const saved =
+          preserved.byKind.get(`${targetKey}-${kind}`) ??
+          preserved.byTarget.get(targetKey);
+        if (saved && compatibleWithStrategy(kind, saved)) {
+          install = saved;
+          // Portable-набор из манифеста должен побеждать .dmg/.exe/.deb,
+          // даже если у установщика выше эвристический приоритет.
+          score += 100;
+        }
+      }
+
       artifacts.push({
-        name: asset.name,
+        score,
         artifact: {
           target,
           url: asset.browser_download_url,
           sha256: digest.slice("sha256:".length),
           sizeBytes: asset.size,
-          install: strategy,
+          install,
         },
       });
     }

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "phonon",
+  "name": "Phonon",
+  "summary": "Local music player for macOS, Windows and Linux with a Material Design 3 interface.",
+  "homepage": "https://github.com/xevfy/phonon",
+  "source": "xevfy/phonon",
+  "tags": [
+    "desktop",
+    "music-player",
+    "rust",
+    "tauri"
+  ],
+  "releases": [
+    {
+      "version": "0.3.0",
+      "channel": "stable",
+      "publishedAtMs": 1796852648000,
+      "notesUrl": "https://github.com/xevfy/phonon/releases/tag/v0.3.0",
+      "artifacts": [
+        {
+          "target": {
+            "os": "macos",
+            "arch": "aarch64"
+          },
+          "url": "https://github.com/xevfy/phonon/releases/download/v0.3.0/Phonon-0.3.0-darwin-aarch64.app.tar.gz",
+          "sha256": "65b06b08f8de9f3bfaa724fafad939c0caecc746ed06d2e956afd8b4c3f0228d",
+          "sizeBytes": 12048459,
+          "install": {
+            "type": "portable",
+            "executable": "Phonon.app/Contents/MacOS/phonon"
+          }
+        }
+      ]
+    }
+  ]
+}
