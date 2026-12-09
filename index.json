@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAtMs": 1796852716062,
+  "generatedAtMs": 1796853067973,
   "projects": [
     {
       "id": "ion",
@@ -68,6 +68,10 @@
         {
           "os": "macos",
           "arch": "aarch64"
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64"
         }
       ]
     }
