@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAtMs": 1796911513424,
+  "generatedAtMs": 1796914794643,
   "projects": [
     {
       "id": "phonon",
       "name": "Phonon",
       "summary": "Local music player for macOS, Windows and Linux with a Material Design 3 interface.",
-      "latest": "0.4.1",
+      "latest": "0.4.2",
       "manifestPath": "projects/phonon.project.json",
       "tags": [
         "desktop",
