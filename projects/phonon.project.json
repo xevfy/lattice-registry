@@ -86,8 +86,7 @@
           "sha256": "0fe43564fe244b89ab9bc97e9444efbc648b2b9771b0027f1bde342a4321a02d",
           "sizeBytes": 89510409,
           "install": {
-            "type": "raw",
-            "executable": "Phonon.AppImage"
+            "type": "portable"
           }
         },
         {
@@ -146,8 +145,7 @@
           "sha256": "1c37d9a2ecf3a2f836b850aeb13cb93642dc34284cb2eec543e998eb42b8c5f6",
           "sizeBytes": 89475712,
           "install": {
-            "type": "raw",
-            "executable": "Phonon.AppImage"
+            "type": "portable"
           }
         },
         {
