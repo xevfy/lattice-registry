@@ -13,6 +13,65 @@
   ],
   "releases": [
     {
+      "version": "0.4.7",
+      "channel": "stable",
+      "publishedAtMs": 1798286409000,
+      "notesUrl": "https://github.com/xevfy/phonon/releases/tag/v0.4.7",
+      "artifacts": [
+        {
+          "target": {
+            "os": "linux",
+            "arch": "x86_64"
+          },
+          "url": "https://github.com/xevfy/phonon/releases/download/v0.4.7/Phonon-0.4.7-linux-x86_64.tar.gz",
+          "sha256": "7e3980a091745ac171a676a7609db5e42ad2fc105aa7508f48950e5d0a3d34fa",
+          "sizeBytes": 89930580,
+          "install": {
+            "type": "portable"
+          }
+        },
+        {
+          "target": {
+            "os": "macos",
+            "arch": "aarch64"
+          },
+          "url": "https://github.com/xevfy/phonon/releases/download/v0.4.7/Phonon-0.4.7-darwin-aarch64.app.tar.gz",
+          "sha256": "813375f53d0672f16534f535d578ae721a195d0c77bd8a62174125baa42cb726",
+          "sizeBytes": 12562140,
+          "install": {
+            "type": "portable",
+            "executable": "Phonon.app/Contents/MacOS/phonon"
+          }
+        },
+        {
+          "target": {
+            "os": "macos",
+            "arch": "x86_64"
+          },
+          "url": "https://github.com/xevfy/phonon/releases/download/v0.4.7/Phonon-0.4.7-darwin-x86_64.app.tar.gz",
+          "sha256": "ea2f1bd6380e661ac6edb0a1506264ca0efda08b2f196e04bf9ff4c8d4bf5600",
+          "sizeBytes": 13049225,
+          "install": {
+            "type": "portable",
+            "executable": "Phonon.app/Contents/MacOS/phonon"
+          }
+        },
+        {
+          "target": {
+            "os": "windows",
+            "arch": "x86_64"
+          },
+          "url": "https://github.com/xevfy/phonon/releases/download/v0.4.7/Phonon-0.4.7-windows-x86_64.zip",
+          "sha256": "e227ac6f5d309f122c9fb77a5585e874a726394b5d3ebdd3abd3878e92502c14",
+          "sizeBytes": 12603456,
+          "install": {
+            "type": "portable",
+            "executable": "phonon.exe"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.4.6",
       "channel": "stable",
       "publishedAtMs": 1798027626000,
